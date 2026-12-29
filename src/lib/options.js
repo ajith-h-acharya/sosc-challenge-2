@@ -113,6 +113,27 @@ export const LANGUAGES = {
   other: { label: 'Another language' }
 };
 
+// Programming languages used to filter repository searches on GitHub.
+// `query` is the exact value GitHub's `language:` qualifier expects.
+export const PROGRAMMING_LANGUAGES = {
+  python: { label: 'Python', query: 'Python' },
+  javascript: { label: 'JavaScript', query: 'JavaScript' },
+  typescript: { label: 'TypeScript', query: 'TypeScript' },
+  java: { label: 'Java', query: 'Java' },
+  c: { label: 'C', query: 'C' },
+  cpp: { label: 'C++', query: 'C++' },
+  csharp: { label: 'C#', query: 'C#' },
+  go: { label: 'Go', query: 'Go' },
+  rust: { label: 'Rust', query: 'Rust' },
+  ruby: { label: 'Ruby', query: 'Ruby' },
+  php: { label: 'PHP', query: 'PHP' },
+  swift: { label: 'Swift', query: 'Swift' },
+  kotlin: { label: 'Kotlin', query: 'Kotlin' },
+  shell: { label: 'Shell / Bash', query: 'Shell' },
+  html: { label: 'HTML', query: 'HTML' },
+  css: { label: 'CSS', query: 'CSS' }
+};
+
 export const INTERESTS = {
   docs: {
     label: 'Docs & writing',

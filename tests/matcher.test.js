@@ -6,6 +6,7 @@ import {
   CONFIDENCE,
   TIME_OPTIONS,
   LANGUAGES,
+  PROGRAMMING_LANGUAGES,
   INTERESTS,
   GOALS,
   CATEGORIES,
@@ -13,6 +14,7 @@ import {
   DEFAULT_ANSWERS,
   getMatches,
   getRecipeById,
+  buildSearchQuery,
   getSearchUrl,
   normalizeAnswers,
   timeLabelFor
@@ -30,6 +32,7 @@ function validAnswers(overrides = {}) {
     confidence: 'some',
     time: 120,
     languages: ['english'],
+    programmingLanguages: [],
     interest: 'docs',
     goal: 'learn',
     ...overrides
@@ -98,6 +101,65 @@ test('every recipe links to a valid encoded GitHub search URL', () => {
     const url = getSearchUrl(recipe);
     assert.match(url, /^https:\/\/github\.com\/search\?q=[^&]+&type=issues$/);
     assert.equal(decodeURIComponent(url.split('q=')[1].split('&type=')[0]), recipe.searchQuery);
+  }
+});
+
+test('search URLs filter repositories by selected programming languages', () => {
+  const recipe = getRecipeById('docs-link');
+  const unfiltered = getSearchUrl(recipe, validAnswers());
+  assert.equal(unfiltered, getSearchUrl(recipe));
+  assert.equal(buildSearchQuery(recipe, validAnswers()), recipe.searchQuery);
+
+  const answers = normalizeAnswers(validAnswers({ programmingLanguages: ['javascript', 'python'] }));
+  assert.equal(
+    buildSearchQuery(recipe, answers),
+    recipe.searchQuery + ' language:Python language:JavaScript'
+  );
+  const url = getSearchUrl(recipe, answers);
+  assert.match(url, /^https:\/\/github\.com\/search\?q=[^&]+&type=issues$/);
+  assert.equal(
+    decodeURIComponent(url.split('q=')[1].split('&type=')[0]),
+    recipe.searchQuery + ' language:Python language:JavaScript'
+  );
+
+  // Special characters in C++ and C# must survive URL encoding.
+  const special = normalizeAnswers(validAnswers({ programmingLanguages: ['csharp', 'cpp'] }));
+  assert.equal(buildSearchQuery(recipe, special), recipe.searchQuery + ' language:C++ language:C#');
+  assert.equal(
+    decodeURIComponent(getSearchUrl(recipe, special).split('q=')[1].split('&type=')[0]),
+    recipe.searchQuery + ' language:C++ language:C#'
+  );
+
+  for (const [code, meta] of Object.entries(PROGRAMMING_LANGUAGES)) {
+    const filtered = buildSearchQuery(
+      recipe,
+      normalizeAnswers(validAnswers({ programmingLanguages: [code] }))
+    );
+    assert.equal(filtered, recipe.searchQuery + ' language:' + meta.query);
+  }
+});
+
+test('programming languages filter only search links, not matched recipes', () => {
+  const base = validAnswers({
+    skills: ['testing', 'code'],
+    confidence: 'ready',
+    time: 240,
+    interest: 'testing'
+  });
+  const plain = getMatches(base);
+  const filtered = getMatches({ ...base, programmingLanguages: ['rust', 'go'] });
+
+  assert.deepEqual(
+    filtered.matches.map((match) => match.recipe.id),
+    plain.matches.map((match) => match.recipe.id)
+  );
+  assert.deepEqual(filtered.answers.programmingLanguages, ['go', 'rust']);
+  for (const match of filtered.matches) {
+    assert.ok(
+      getSearchUrl(match.recipe, filtered.answers).includes(
+        encodeURIComponent('language:Go language:Rust')
+      )
+    );
   }
 });
 
@@ -276,14 +338,39 @@ test('normalization handles missing, invalid, and mixed answers', () => {
       confidence: 'nope',
       time: 999,
       languages: ['klingon', 'spanish', 'spanish'],
+      programmingLanguages: ['rust', 'cobol', 'python', 'rust', 42],
       interest: 'nope',
       goal: 'nope'
     }),
-    { skills: ['writing'], confidence: 'some', time: 120, languages: ['spanish'], interest: 'mix', goal: 'learn' }
+    {
+      skills: ['writing'],
+      confidence: 'some',
+      time: 120,
+      languages: ['spanish'],
+      programmingLanguages: ['python', 'rust'],
+      interest: 'mix',
+      goal: 'learn'
+    }
   );
   assert.deepEqual(
-    normalizeAnswers({ skills: [], confidence: 'ready', time: '30', languages: [], interest: 'docs', goal: 'quick-win' }),
-    { skills: ['unsure'], confidence: 'ready', time: 30, languages: ['english'], interest: 'docs', goal: 'quick-win' }
+    normalizeAnswers({
+      skills: [],
+      confidence: 'ready',
+      time: '30',
+      languages: [],
+      programmingLanguages: 'python',
+      interest: 'docs',
+      goal: 'quick-win'
+    }),
+    {
+      skills: ['unsure'],
+      confidence: 'ready',
+      time: 30,
+      languages: ['english'],
+      programmingLanguages: [],
+      interest: 'docs',
+      goal: 'quick-win'
+    }
   );
 });
 
@@ -340,6 +427,13 @@ test('every combination of answers returns three valid, time-eligible matches', 
 
 test('all language and confidence metadata is well-formed', () => {
   assert.ok('english' in LANGUAGES && 'hindi' in LANGUAGES && 'other' in LANGUAGES);
+  assert.ok('python' in PROGRAMMING_LANGUAGES && 'cpp' in PROGRAMMING_LANGUAGES && 'csharp' in PROGRAMMING_LANGUAGES);
+  assert.equal(Object.keys(PROGRAMMING_LANGUAGES).length, 16);
+  for (const meta of Object.values(PROGRAMMING_LANGUAGES)) {
+    assert.ok(meta.label.length > 0);
+    assert.ok(meta.query.length > 0);
+    assert.doesNotMatch(meta.query, /[\s"()[\]]/, 'GitHub language qualifier should be a bare name');
+  }
   assert.deepEqual(Object.keys(STAGES).sort(), ['1', '2', '3']);
   assert.equal(Object.keys(SKILLS).length, 7);
   assert.equal(Object.keys(INTERESTS).length, 7);

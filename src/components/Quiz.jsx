@@ -4,6 +4,7 @@ import {
   CONFIDENCE,
   TIME_OPTIONS,
   LANGUAGES,
+  PROGRAMMING_LANGUAGES,
   INTERESTS,
   GOALS,
   hasNonEnglish
@@ -62,6 +63,15 @@ export function Quiz({ answers, hasResults, onAnswersChange, onFindPaths, status
     onAnswersChange({ ...answers, languages: ordered.length > 0 ? ordered : ['english'] });
   }
 
+  function toggleProgrammingLanguage(code) {
+    const next = new Set(answers.programmingLanguages);
+    if (next.has(code)) next.delete(code);
+    else next.add(code);
+
+    const ordered = Object.keys(PROGRAMMING_LANGUAGES).filter((language) => next.has(language));
+    onAnswersChange({ ...answers, programmingLanguages: ordered });
+  }
+
   const translationNeedsLanguage = answers.interest === 'translation' && !hasNonEnglish(answers.languages);
 
   return (
@@ -70,7 +80,7 @@ export function Quiz({ answers, hasResults, onAnswersChange, onFindPaths, status
         <div className="section-heading">
           <p className="eyebrow">
             <span className="eyebrow-dot" aria-hidden="true" />
-            Six quick questions
+            Seven quick questions
           </p>
           <h2 id="quiz-title">Tell us what fits your life right now.</h2>
           <p>
@@ -192,6 +202,39 @@ export function Quiz({ answers, hasResults, onAnswersChange, onFindPaths, status
           <fieldset className="question">
             <legend>
               <span className="q-number">05</span>
+              <span className="q-title">Which programming languages can you work in?</span>
+              <span className="q-note">Pick any · optional</span>
+            </legend>
+            <div className="lang-grid">
+              {Object.entries(PROGRAMMING_LANGUAGES).map(([code, meta]) => {
+                const checked = answers.programmingLanguages.includes(code);
+                return (
+                  <label className="lang-pill" key={code}>
+                    <input
+                      type="checkbox"
+                      name="programmingLanguages"
+                      value={code}
+                      checked={checked}
+                      onChange={() => toggleProgrammingLanguage(code)}
+                    />
+                    <span className="lang-pill-body">
+                      <Icon name="check" />
+                      {meta.label}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+            <p className="q-help">
+              These filter your GitHub search links to repositories written in the languages you
+              pick (any one of them counts). Leave all unselected to search every language. This
+              does not change your three matches.
+            </p>
+          </fieldset>
+
+          <fieldset className="question">
+            <legend>
+              <span className="q-number">06</span>
               <span className="q-title">What would you like to work on?</span>
               <span className="q-note">Pick one</span>
             </legend>
@@ -215,7 +258,7 @@ export function Quiz({ answers, hasResults, onAnswersChange, onFindPaths, status
 
           <fieldset className="question">
             <legend>
-              <span className="q-number">06</span>
+              <span className="q-number">07</span>
               <span className="q-title">What do you want to get out of it?</span>
               <span className="q-note">Pick one</span>
             </legend>

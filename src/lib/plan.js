@@ -94,7 +94,7 @@ export function buildPlanText(result) {
     recipe.steps.forEach((step, stepIndex) => {
       lines.push('   ' + (stepIndex + 1) + '. ' + step);
     });
-    lines.push('   Start here: ' + getSearchUrl(recipe));
+    lines.push('   Start here: ' + getSearchUrl(recipe, result.answers));
     lines.push('');
   });
 
@@ -132,7 +132,7 @@ export function buildRecipePlanText({ recipe, answers, plan, terms, reasons = []
     lines.push((index + 1) + '. ' + step);
   });
 
-  lines.push('', 'Start here: ' + getSearchUrl(recipe));
+  lines.push('', 'Start here: ' + getSearchUrl(recipe, answers));
   lines.push('Before you post: read CONTRIBUTING, check the issue is unclaimed, and keep the change small.');
   return lines.join('\n');
 }

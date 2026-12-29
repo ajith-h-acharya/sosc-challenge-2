@@ -108,6 +108,7 @@ test('buildAiMessages includes the profile, recipe, plan, and glossary without n
     confidence: 'new',
     time: 30,
     languages: ['english', 'spanish'],
+    programmingLanguages: ['python', 'javascript'],
     interest: 'docs',
     goal: 'quick-win'
   });
@@ -123,6 +124,7 @@ test('buildAiMessages includes the profile, recipe, plan, and glossary without n
   assert.match(messages[1].content, /This would be my first contribution/);
   assert.match(messages[1].content, /About 30 minutes/);
   assert.match(messages[1].content, /English, Spanish/);
+  assert.match(messages[1].content, /Programming languages they chose to work in[^:]*: Python, JavaScript/);
   assert.match(messages[1].content, /Docs & writing/);
   assert.match(messages[1].content, /A quick win/);
   assert.ok(messages[1].content.includes(recipe.title));
@@ -130,6 +132,14 @@ test('buildAiMessages includes the profile, recipe, plan, and glossary without n
   assert.ok(messages[1].content.includes(terms[0].term));
   assert.ok(messages[1].content.includes(terms[0].explanation));
   assert.ok(!messages[1].content.includes('undefined'));
+
+  const noPreference = buildAiMessages(
+    recipe,
+    normalizeAnswers({ ...DEFAULT_ANSWERS, programmingLanguages: [] }),
+    terms
+  );
+  assert.match(noPreference[1].content, /Programming languages they chose to work in[^:]*: No preference \(any language\)/);
+  assert.match(messages[0].content, /never claim a repository uses a language/i);
 });
 
 test('requestProxyPlan returns a validated plan from the serverless endpoint', async () => {

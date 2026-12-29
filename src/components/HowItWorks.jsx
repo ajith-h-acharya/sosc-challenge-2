@@ -3,7 +3,7 @@ import { Icon } from './Icons.jsx';
 const STEPS = [
   {
     title: 'Tell us what fits',
-    body: 'Six quick questions: what you can offer, how much open-source experience you have, how much time you have, which human languages you read and write (not programming languages), what interests you, and what you want to get out of it.'
+    body: 'Seven quick questions: what you can offer, how much open-source experience you have, how much time you have, which human languages you read and write, which programming languages you want to work in, what interests you, and what you want to get out of it. The programming languages you pick filter the GitHub search links; they never change your three matches.'
   },
   {
     title: 'Rules pick three honest matches',

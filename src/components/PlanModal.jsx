@@ -536,7 +536,7 @@ export function PlanModal({
         <div className="modal-actions">
           <a
             className="btn btn-primary"
-            href={getSearchUrl(recipe)}
+            href={getSearchUrl(recipe, answers)}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={recipe.linkLabel + ' (opens in a new tab)'}

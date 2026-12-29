@@ -5,6 +5,7 @@ import {
   CONFIDENCE,
   TIME_BY_VALUE,
   LANGUAGES,
+  PROGRAMMING_LANGUAGES,
   INTERESTS,
   GOALS,
   CATEGORIES,
@@ -14,28 +15,34 @@ import {
 } from '../lib/matcher.js';
 import { countPlanDone } from '../lib/plan.js';
 
+function programmingLabels(answers) {
+  return answers.programmingLanguages.map((code) => PROGRAMMING_LANGUAGES[code].label);
+}
+
 function buildSummary(answers) {
   const skills = answers.skills.map((skill) => SKILLS[skill].short).join(', ');
   const languages = answers.languages.map((code) => LANGUAGES[code].label).join(' + ');
+  const codeLanguages = programmingLabels(answers);
   return (
     [
       skills,
       CONFIDENCE[answers.confidence].short,
       TIME_BY_VALUE[answers.time].label.toLowerCase(),
       languages,
+      codeLanguages.length > 0 ? codeLanguages.join(' + ') : 'any programming language',
       INTERESTS[answers.interest].reason,
       GOALS[answers.goal].reason
     ].join(' · ') + '.'
   );
 }
 
-function ResultCard({ match, index, saved, checks, onToggleSave, onOpenPlan }) {
+function ResultCard({ match, index, answers, saved, checks, onToggleSave, onOpenPlan }) {
   const recipe = match.recipe;
   const category = CATEGORIES[recipe.category];
   const stage = STAGES[recipe.stage];
   const total = recipe.firstHourPlan.length;
   const done = countPlanDone(checks, total);
-  const url = getSearchUrl(recipe);
+  const url = getSearchUrl(recipe, answers);
 
   return (
     <article className="result-card" style={{ '--i': index }}>
@@ -160,6 +167,8 @@ export function Results({
 
   const answers = result.answers;
   const copied = copyState === 'copied';
+  const codeLabels = programmingLabels(answers);
+  const filterText = codeLabels.length > 0 ? codeLabels.join(' or ') : 'any programming language';
 
   return (
     <section
@@ -179,6 +188,13 @@ export function Results({
               {TIME_BY_VALUE[answers.time].resultsTitle}
             </h2>
             <p className="results-sub">Based on: {buildSummary(answers)}</p>
+            <p className="results-filter">
+              <Icon name="code" />
+              <span>
+                GitHub search links are filtered to repositories in{' '}
+                <strong>{filterText}</strong>.
+              </span>
+            </p>
           </div>
           <div className="results-actions">
             <button
@@ -207,6 +223,7 @@ export function Results({
               key={match.recipe.id}
               match={match}
               index={index}
+              answers={answers}
               saved={savedRecipeIds.includes(match.recipe.id)}
               checks={planChecks[match.recipe.id]}
               onToggleSave={onToggleSave}
@@ -254,7 +271,8 @@ export function Results({
 
         <p className="results-footnote">
           Matches come from fixed rules and the curated recipe library — AI never picks or changes
-          them. Your answers, saved paths, and checklist ticks are stored only in this browser.
+          them. The programming-language choices only filter the GitHub search links, not the
+          recipes. Your answers, saved paths, and checklist ticks are stored only in this browser.
         </p>
       </div>
     </section>

@@ -10,6 +10,7 @@ import {
   CONFIDENCE,
   TIME_BY_VALUE,
   LANGUAGES,
+  PROGRAMMING_LANGUAGES,
   INTERESTS,
   GOALS,
   timeLabelFor
@@ -25,6 +26,9 @@ export function buildAiMessages(recipe, answers, terms) {
   const confidence = CONFIDENCE[answers.confidence] || CONFIDENCE.some;
   const time = TIME_BY_VALUE[answers.time] || TIME_BY_VALUE[120];
   const languages = answers.languages.map((language) => (LANGUAGES[language] ? LANGUAGES[language].label : language));
+  const programmingLanguages = (answers.programmingLanguages || []).map((code) =>
+    PROGRAMMING_LANGUAGES[code] ? PROGRAMMING_LANGUAGES[code].label : code
+  );
   const interest = INTERESTS[answers.interest] || INTERESTS.mix;
   const goal = GOALS[answers.goal] || GOALS.learn;
 
@@ -33,6 +37,8 @@ export function buildAiMessages(recipe, answers, terms) {
     '- Confidence: ' + confidence.label,
     '- Time available: ' + time.label,
     '- Human languages they can read and write (never treat these as programming languages): ' + languages.join(', '),
+    '- Programming languages they chose to work in (used to filter GitHub repository searches; not spoken languages): ' +
+      (programmingLanguages.length > 0 ? programmingLanguages.join(', ') : 'No preference (any language)'),
     '- Interest: ' + interest.label,
     '- Goal: ' + goal.label
   ].join('\n');
@@ -55,8 +61,9 @@ export function buildAiMessages(recipe, answers, terms) {
     'Rules:',
     '- Respect the available time: compress to 3-4 steps of roughly 30-35 minutes total when the user has about 30 minutes; aim for 45-60 minutes when they have 2 hours; a weekend can still begin with a focused first hour.',
     '- Respect their confidence: keep actions small, concrete, and non-intimidating for a first contribution.',
-    '- Keep advice safe: remind them to read CONTRIBUTING, check the issue is unclaimed, and keep the change small. Never promise an issue is available, never invent URLs, and never suggest spamming maintainers.',
+    '- Keep advice safe: remind them to read CONTRIBUTING, check the issue is unclaimed, and keep the change small. Never promise an issue is available, never invent URLs, never claim a repository uses a language you were not told, and never suggest spamming maintainers.',
     '- Explain 2-4 unfamiliar terms from the glossary in plain language, tied to this recipe.',
+    '- If programming languages are listed, you may refer to them as the languages they chose for finding repositories; do not invent language-specific commands or setup steps.',
     '- Return ONLY valid JSON in this exact shape: ' + JSON.stringify(AI_RESPONSE_SHAPE),
     '- The plan must have 3 to 5 items and terms must have 2 to 5 items.',
     '- Limits: time under 24 characters, title under 80, detail under 300, term under 50, explanation under 280.',

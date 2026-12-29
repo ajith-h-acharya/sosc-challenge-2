@@ -3,13 +3,22 @@
  * Kept free of JSON imports so the serverless proxy can use it directly.
  */
 
-import { SKILLS, CONFIDENCE, TIME_BY_VALUE, LANGUAGES, INTERESTS, GOALS } from './options.js';
+import {
+  SKILLS,
+  CONFIDENCE,
+  TIME_BY_VALUE,
+  LANGUAGES,
+  PROGRAMMING_LANGUAGES,
+  INTERESTS,
+  GOALS
+} from './options.js';
 
 export const DEFAULT_ANSWERS = Object.freeze({
   skills: ['unsure'],
   confidence: 'some',
   time: 120,
   languages: ['english'],
+  programmingLanguages: [],
   interest: 'mix',
   goal: 'learn'
 });
@@ -33,6 +42,13 @@ export function normalizeAnswers(input) {
   const realLanguages = rawLanguages.filter((language) => language in LANGUAGES);
   const uniqueLanguages = Array.from(new Set(realLanguages));
 
+  // Programming languages are optional: an empty list means "search any language".
+  const rawProgramming = Array.isArray(source.programmingLanguages) ? source.programmingLanguages : [];
+  const selectedProgramming = new Set(rawProgramming);
+  const uniqueProgramming = Object.keys(PROGRAMMING_LANGUAGES).filter((code) =>
+    selectedProgramming.has(code)
+  );
+
   const timeValue = Number(source.time);
 
   return {
@@ -40,6 +56,7 @@ export function normalizeAnswers(input) {
     confidence: CONFIDENCE[source.confidence] ? source.confidence : 'some',
     time: TIME_BY_VALUE[timeValue] ? timeValue : 120,
     languages: uniqueLanguages.length > 0 ? uniqueLanguages : ['english'],
+    programmingLanguages: uniqueProgramming,
     interest: INTERESTS[source.interest] ? source.interest : 'mix',
     goal: GOALS[source.goal] ? source.goal : 'learn'
   };

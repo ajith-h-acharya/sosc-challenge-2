@@ -152,6 +152,25 @@ test('buildRecipePlanText includes the plan, terms, checklist, and link', () => 
   assert.ok(text.includes('Before you post: read CONTRIBUTING'));
 });
 
+test('copied plan text keeps the selected programming-language filters in its links', () => {
+  const result = getMatches({
+    ...DEFAULT_ANSWERS,
+    programmingLanguages: ['python', 'typescript']
+  });
+  const planText = buildPlanText(result);
+  for (const match of result.matches) {
+    assert.ok(planText.includes(getSearchUrl(match.recipe, result.answers)));
+  }
+  assert.ok(planText.includes(encodeURIComponent('language:Python language:TypeScript')));
+
+  const recipe = RECIPES.find((item) => item.id === 'docs-link');
+  const answers = normalizeAnswers({ ...DEFAULT_ANSWERS, programmingLanguages: ['rust'] });
+  const recipeText = buildRecipePlanText({ recipe, answers });
+  assert.ok(recipeText.includes(getSearchUrl(recipe, answers)));
+  assert.ok(recipeText.includes(encodeURIComponent('language:Rust')));
+  assert.ok(!recipeText.includes('language%3APython'));
+});
+
 test('buildRecipePlanText uses custom AI plan and terms when provided', () => {
   const recipe = RECIPES.find((item) => item.id === 'docs-link');
   const answers = normalizeAnswers(DEFAULT_ANSWERS);

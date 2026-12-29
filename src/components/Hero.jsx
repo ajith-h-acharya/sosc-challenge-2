@@ -13,10 +13,11 @@ export function Hero() {
             Find a contribution that fits <span className="highlight">the time you have.</span>
           </h1>
           <p className="hero-lede">
-            Answer six quick questions about your skills, confidence, human languages, and free
-            time. Get three realistic open-source starting points — each with a built-in first-hour
-            plan, a plain-language glossary, and a skill-building ladder from your first docs fix to
-            a small code change.
+            Answer seven quick questions about your skills, confidence, human languages,
+            programming languages, and free time. Get three realistic open-source starting points
+            — each with a built-in first-hour plan, a plain-language glossary, a GitHub search
+            filtered to the programming languages you choose, and a skill-building ladder from your
+            first docs fix to a small code change.
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary btn-large" href="#quiz">

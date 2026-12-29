@@ -13,6 +13,7 @@ import {
   TIME_OPTIONS,
   TIME_BY_VALUE,
   LANGUAGES,
+  PROGRAMMING_LANGUAGES,
   INTERESTS,
   GOALS,
   CATEGORIES,
@@ -30,8 +31,27 @@ export function getRecipeById(id) {
   return RECIPE_BY_ID.get(id) || null;
 }
 
-export function getSearchUrl(recipe) {
-  return 'https://github.com/search?q=' + encodeURIComponent(recipe.searchQuery) + '&type=issues';
+/**
+ * Builds the GitHub issue-search query for a recipe. When the contributor
+ * selected programming languages, each becomes a `language:` qualifier so the
+ * search only returns repositories written in those languages. GitHub treats
+ * repeated `language:` qualifiers as OR (a repository only has one primary
+ * language), so picking Python and JavaScript searches both.
+ * With no programming language selected, the recipe's base query is unchanged.
+ */
+export function buildSearchQuery(recipe, inputAnswers) {
+  const answers = normalizeAnswers(inputAnswers);
+  const languageFilters = answers.programmingLanguages
+    .map((code) => PROGRAMMING_LANGUAGES[code])
+    .filter(Boolean)
+    .map((meta) => 'language:' + meta.query);
+
+  if (languageFilters.length === 0) return recipe.searchQuery;
+  return recipe.searchQuery + ' ' + languageFilters.join(' ');
+}
+
+export function getSearchUrl(recipe, inputAnswers) {
+  return 'https://github.com/search?q=' + encodeURIComponent(buildSearchQuery(recipe, inputAnswers)) + '&type=issues';
 }
 
 export function isEligible(recipe, answers) {
@@ -218,6 +238,7 @@ export {
   TIME_OPTIONS,
   TIME_BY_VALUE,
   LANGUAGES,
+  PROGRAMMING_LANGUAGES,
   INTERESTS,
   GOALS,
   CATEGORIES,

@@ -145,16 +145,32 @@ test('builds a prompt from the curated recipe and returns validated AI output', 
 });
 
 test('accepts a JSON string body and normalises unexpected answers', async () => {
-  const handler = configuredHandler(async () => providerOk());
+  let captured = null;
+  const handler = configuredHandler(async (url, options) => {
+    captured = { url, options };
+    return providerOk();
+  });
   const res = createRes();
   await handler(createReq({
     headers: { 'x-forwarded-for': '198.51.100.12' },
-    body: JSON.stringify({ recipeId: 'translate-docs', answers: { skills: 'bad', time: 999, confidence: 'wat', languages: 'nope' } })
+    body: JSON.stringify({
+      recipeId: 'translate-docs',
+      answers: {
+        skills: 'bad',
+        time: 999,
+        confidence: 'wat',
+        languages: 'nope',
+        programmingLanguages: ['rust', 'cobol', 'rust', 'python']
+      }
+    })
   }), res);
 
   assert.equal(res.statusCode, 200);
   assert.equal(res.body.source, 'ai');
   assert.equal(res.body.plan.length, 4);
+  const sent = JSON.parse(captured.options.body);
+  assert.match(sent.messages[1].content, /Programming languages they chose to work in[^:]*: Python, Rust/);
+  assert.doesNotMatch(sent.messages[1].content, /cobol/i);
 });
 
 test('handles provider errors, malformed output, and timeouts without leaking the key', async () => {
