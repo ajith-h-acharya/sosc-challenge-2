@@ -175,7 +175,7 @@ test('translation requires a language other than English, with an honest notice'
     interest: 'translation',
     goal: 'help-projects'
   }));
-  assert.match(englishOnly.notice, /language other than English/);
+  assert.match(englishOnly.notice, /human language other than English/);
   assert.equal(englishOnly.matches.length, 3);
   assert.ok(englishOnly.matches.every((match) => !match.recipe.requiresNonEnglish));
 

@@ -32,7 +32,7 @@ export function buildAiMessages(recipe, answers, terms) {
     '- Skills: ' + safeSkills.join(', '),
     '- Confidence: ' + confidence.label,
     '- Time available: ' + time.label,
-    '- Languages they can write in: ' + languages.join(', '),
+    '- Human languages they can read and write (never treat these as programming languages): ' + languages.join(', '),
     '- Interest: ' + interest.label,
     '- Goal: ' + goal.label
   ].join('\n');

@@ -145,7 +145,7 @@ export function buildReasons(recipe, answers) {
 
 export function buildNotice(answers, eligibleRecipes) {
   if (answers.interest === 'translation' && !hasNonEnglish(answers.languages)) {
-    return 'Translation recipes need at least one language other than English. Add one in the languages question, or try another interest.';
+    return 'Translation recipes need at least one human language other than English. Add one in the languages question, or try another interest.';
   }
 
   if (answers.interest === 'mix') return null;

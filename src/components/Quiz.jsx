@@ -153,8 +153,8 @@ export function Quiz({ answers, hasResults, onAnswersChange, onFindPaths, status
           <fieldset className="question">
             <legend>
               <span className="q-number">04</span>
-              <span className="q-title">Which languages can you write in?</span>
-              <span className="q-note">Pick all that apply</span>
+              <span className="q-title">Which human languages do you read or write?</span>
+              <span className="q-note">Pick all that apply · not programming languages</span>
             </legend>
             <div className="lang-grid">
               {Object.entries(LANGUAGES).map(([code, meta]) => {
@@ -177,13 +177,14 @@ export function Quiz({ answers, hasResults, onAnswersChange, onFindPaths, status
               })}
             </div>
             <p className="q-help">
-              English is selected by default. Keep at least one language selected; add another to
-              unlock translation paths.
+              Spoken and written human languages only — not programming languages. English is
+              selected by default; keep at least one selected. Add another language you can write
+              comfortably to unlock translation paths.
             </p>
             {translationNeedsLanguage && (
               <p className="q-inline-note" role="status">
-                Translation recipes need at least one language other than English — add one above or
-                pick another interest.
+                Translation recipes need at least one human language other than English — add one
+                above or pick another interest.
               </p>
             )}
           </fieldset>

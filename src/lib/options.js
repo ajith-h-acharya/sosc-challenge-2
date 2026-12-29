@@ -29,7 +29,7 @@ export const SKILLS = {
     icon: 'code'
   },
   languages: {
-    label: 'Know another language',
+    label: 'Know a second language',
     hint: 'Translate docs or interface text',
     short: 'another language',
     icon: 'globe'

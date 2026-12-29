@@ -2,7 +2,7 @@
 
 **Find an open-source contribution that fits the time you actually have.**
 
-Two-Hour Contributor is a free, no-login web tool for people who want to contribute to open source but are not sure where to start. Answer six short questions about your skills, experience, languages, free time, interests, and goal. The tool returns three realistic contribution paths, each with a first-hour plan, a tickable checklist, plain-language glossary terms, and a link to find relevant issues on GitHub.
+Two-Hour Contributor is a free, no-login web tool for people who want to contribute to open source but are not sure where to start. Answer six short questions about your skills, experience, human languages, free time, interests, and goal. The tool returns three realistic contribution paths, each with a first-hour plan, a tickable checklist, plain-language glossary terms, and a link to find relevant issues on GitHub.
 
 Version 2.0 is the full version of the idea: a Vite + React app with 12 curated recipes, a skill-building ladder, saved progress in the browser, and an **optional** AI helper that personalises a first-hour plan without ever choosing your matches. The app is fully usable without AI, without an account, and without a build-time API key.
 
@@ -26,13 +26,13 @@ Two-Hour Contributor approaches this from the contributor's side: **what can I d
 ## What it does
 
 1. **Six-question quiz**
-   - What can you offer right now? (writing, testing apps, spotting design issues, coding a little, another language, asking good questions, or "not sure yet")
+   - What can you offer right now? (writing, testing apps, spotting design issues, coding a little, knowing a second human language, asking good questions, or "not sure yet")
    - How much open-source experience do you have? (first contribution, tried a little, comfortable with the basics)
    - How much time do you have? (about 30 minutes, about 2 hours, or a weekend)
-   - Which languages can you write in? (12 choices, English selected by default, at least one always kept)
+   - Which human languages do you read or write? (12 spoken/written language choices — this is **not** a programming-language question; English selected by default, at least one always kept)
    - What would you like to work on? (docs, triage, testing, design & accessibility, translation, small code fixes, or a mix)
    - What do you want to get out of it? (quick win, learn how open source works, help a project you use, build confidence)
-2. **Transparent, rule-based matching** — a small scoring function picks the best **3 of 12 hand-written recipes**. Once results are shown, changing any answer updates them instantly. Matches always respect your time window; translation recipes unlock only when you add a language other than English.
+2. **Transparent, rule-based matching** — a small scoring function picks the best **3 of 12 hand-written recipes**. Once results are shown, changing any answer updates them instantly. Matches always respect your time window; translation recipes unlock only when you add a human language other than English.
 3. **Actionable result cards** — every card includes why it fits you, a three-step checklist, an honest time estimate, a "good to know" caveat, a direct link to a matching GitHub issue search, a **Save** button, and an **Open first-hour plan** button. A saved plan's tick progress is shown on the card too.
 4. **First-hour plan** — every recipe has a built-in four-step plan with time ranges (for example 0–10, 10–25, 25–45, 45–60 minutes), tickable checkboxes with a progress bar, 3–5 glossary terms, a "next rung" suggestion on the skill-building ladder, and a before-you-post reminder. Ticks are saved per recipe, so you can come back later.
 5. **Saved paths shelf** — save any recipe from a result card or open it from the ladder; saved cards appear in a shortlist with their plan progress, plus **Open plan**, **Remove**, and **Reset saved progress** controls.
@@ -49,12 +49,12 @@ Two-Hour Contributor approaches this from the contributor's side: **what can I d
 | 1 · First step | Patch a broken documentation link | Documentation | 30 min |
 | 1 · First step | Reproduce and triage a fresh bug report | Triage | 30 min |
 | 1 · First step | Report one specific accessibility barrier | Design & accessibility | 30 min |
-| 1 · First step | Translate a handful of interface strings | Translation | 30 min (needs a non-English language) |
+| 1 · First step | Translate a handful of interface strings | Translation | 30 min (needs a non-English human language) |
 | 2 · Building up | Rewrite one confusing docs paragraph | Documentation | 1 hour |
 | 2 · Building up | Write a missing usage example | Documentation | 2 hours |
 | 2 · Building up | Check whether an older bug still happens | Triage | 1 hour |
 | 2 · Building up | Test a setup guide on Windows | Testing | 2 hours |
-| 2 · Building up | Translate a short guide or README section | Translation | 2 hours (needs a non-English language) |
+| 2 · Building up | Translate a short guide or README section | Translation | 2 hours (needs a non-English human language) |
 | 3 · Taking on a change | Polish a small accessibility or CSS issue | Design & accessibility | 2 hours |
 | 3 · Taking on a change | Add a test for a reported bug | Testing | A weekend |
 | 3 · Taking on a change | Fix one small, well-scoped bug | Code | A weekend |
@@ -72,7 +72,7 @@ The ladder is a map, not a rule: every rung is a complete, useful contribution o
 
 The rules live in [`src/lib/matcher.js`](src/lib/matcher.js) with no DOM or network code, and the recipe data lives in [`src/data/recipes.json`](src/data/recipes.json). The React interface only renders results.
 
-- **Eligibility:** recipes longer than your available time are never recommended. Translation recipes require at least one language other than English.
+- **Eligibility:** recipes longer than your available time are never recommended. Translation recipes require at least one human language other than English; the language question is about spoken/written languages, not programming languages.
 - **Score** (higher is better), exactly as coded:
   - **Time fit:** `6 − min(3, floor(unused hours))` — rewards using your window without leaving it mostly empty.
   - **Interest:** direct match `+4`, "a mix" `+1.5`, mismatch `−1.5`.

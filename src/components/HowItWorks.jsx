@@ -3,7 +3,7 @@ import { Icon } from './Icons.jsx';
 const STEPS = [
   {
     title: 'Tell us what fits',
-    body: 'Six quick questions: what you can offer, how much open-source experience you have, how much time you have, which languages you can write in, what interests you, and what you want to get out of it.'
+    body: 'Six quick questions: what you can offer, how much open-source experience you have, how much time you have, which human languages you read and write (not programming languages), what interests you, and what you want to get out of it.'
   },
   {
     title: 'Rules pick three honest matches',
