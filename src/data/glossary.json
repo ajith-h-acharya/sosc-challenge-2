@@ -1,0 +1,90 @@
+{
+  "contributing-guide": {
+    "term": "CONTRIBUTING guide",
+    "explanation": "The file (often CONTRIBUTING.md) that explains how a project wants issues reported, tests run, and pull requests submitted. Read it before you start so your contribution fits the project's habits."
+  },
+  "issue": {
+    "term": "Issue",
+    "explanation": "A tracked bug report, task, or idea in a project's issue tracker. It is where people discuss work before it becomes a change."
+  },
+  "pull-request": {
+    "term": "Pull request (PR)",
+    "explanation": "A request to merge your changes into the project. Maintainers review it, may ask for edits, and then merge it if it looks right."
+  },
+  "draft-pr": {
+    "term": "Draft pull request",
+    "explanation": "A pull request marked as not ready to merge. It is useful for sharing work in progress and asking for early feedback without pressuring anyone to review a finished change."
+  },
+  "fork": {
+    "term": "Fork",
+    "explanation": "Your own copy of someone else's repository on GitHub. You make changes in your fork and then open a pull request back to the original project."
+  },
+  "branch": {
+    "term": "Branch",
+    "explanation": "A separate line of development in Git. A branch lets you make and test changes without touching the project's main version until your work is ready."
+  },
+  "scope": {
+    "term": "Scope",
+    "explanation": "How much an issue or change covers. A small scope — one broken link, one bug, one paragraph — is easier to review and much more likely to be merged."
+  },
+  "documentation": {
+    "term": "Documentation",
+    "explanation": "The READMEs, guides, tutorials, and comments that explain how a project works and how to use it. Clear docs are a real contribution, not a side quest."
+  },
+  "triage": {
+    "term": "Triage",
+    "explanation": "Sorting and clarifying incoming issues: checking for duplicates, asking for missing details, reproducing bugs, and helping maintainers decide what to do next."
+  },
+  "reproduce": {
+    "term": "Reproduce",
+    "explanation": "Follow the steps in a bug report on your own machine to confirm the problem happens as described. A clean reproduction, or a clear 'it did not happen for me', is useful evidence."
+  },
+  "maintainer": {
+    "term": "Maintainer",
+    "explanation": "A person who reviews contributions and looks after a project, often as a volunteer. Concise, specific questions and small changes respect their time and get better answers."
+  },
+  "label": {
+    "term": "Label",
+    "explanation": "A tag maintainers put on issues or pull requests to show topic, status, or difficulty — for example documentation, needs reproduction, or good first issue."
+  },
+  "good-first-issue": {
+    "term": "Good first issue",
+    "explanation": "A label many projects use to mark small, well-scoped issues thought to suit newcomers. It is a hint, not a guarantee: always read the thread and check that nobody is already working on it."
+  },
+  "setup-guide": {
+    "term": "Setup guide",
+    "explanation": "The install and first-run instructions in a README or docs page. Gaps here stop new contributors before they can help, so testing the guide is valuable work."
+  },
+  "windows-environment": {
+    "term": "Windows setup details",
+    "explanation": "Your operating system plus tools such as your shell, runtime versions, and package manager. Recording these turns 'it did not work' into a report maintainers can act on."
+  },
+  "test-suite": {
+    "term": "Test suite",
+    "explanation": "The automated tests a project runs to check that its code behaves as expected. Run the relevant existing tests before and after a change so you know your fix did not break something else."
+  },
+  "regression-test": {
+    "term": "Regression test",
+    "explanation": "A test that reproduces a specific bug so it stays fixed. It should fail before the fix and pass afterwards, which proves the change actually solves the reported problem."
+  },
+  "locale": {
+    "term": "Locale",
+    "explanation": "A language and region setting for software, such as fr for French or pt-BR for Brazilian Portuguese. Translation work usually happens in files named after locales."
+  },
+  "placeholder": {
+    "term": "Placeholder",
+    "explanation": "Text such as {count} or %s inside a translatable string that the app replaces at runtime. Keep placeholders exactly as they are when translating, or the app can break."
+  },
+  "accessibility-a11y": {
+    "term": "Accessibility (a11y)",
+    "explanation": "Making software usable by people with disabilities — for example with a keyboard, a screen reader, or high zoom. The short form a11y comes from the eleven letters between a and y."
+  },
+  "focus-ring": {
+    "term": "Focus ring",
+    "explanation": "The visible outline around the element that currently has keyboard focus. It helps keyboard users see where they are, so removing it without a replacement is a common accessibility bug."
+  },
+  "contrast": {
+    "term": "Colour contrast",
+    "explanation": "How different text is from its background. Low contrast is hard to read, especially for people with low vision or in bright light; accessibility guides set minimum ratios."
+  }
+}

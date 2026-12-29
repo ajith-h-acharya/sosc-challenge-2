@@ -1,0 +1,520 @@
+[
+  {
+    "id": "docs-link",
+    "title": "Patch a broken documentation link",
+    "category": "docs",
+    "stage": 1,
+    "timeMinutes": 30,
+    "summary": "Find one dead link in a project's docs, confirm the right destination, and offer a small, specific fix.",
+    "skills": ["writing"],
+    "interests": ["docs"],
+    "goals": ["quick-win", "help-projects", "learn"],
+    "steps": [
+      "Pick a project you use and look for a docs issue or a broken link you can verify.",
+      "Find where the link should actually point — or whether the sentence should change.",
+      "Open a tiny issue or PR with the file, the old link, and the corrected one."
+    ],
+    "goodToKnow": "One clearly described fix is easier to review than a mass edit of every link in a repository.",
+    "searchQuery": "is:issue is:open label:documentation no:assignee",
+    "linkLabel": "Browse documentation issues",
+    "termIds": ["contributing-guide", "issue", "pull-request", "scope"],
+    "firstHourPlan": [
+      {
+        "time": "0–10 min",
+        "title": "Pick one target and confirm it is broken",
+        "detail": "Choose a project or docs page you actually use. Open the link, confirm it fails or lands on the wrong page, and note the exact file or URL."
+      },
+      {
+        "time": "10–25 min",
+        "title": "Find the right destination",
+        "detail": "Search the project's docs, site, or recent issues for where the link should point. If nothing fits, decide whether the sentence should be changed or removed."
+      },
+      {
+        "time": "25–45 min",
+        "title": "Check the rules and search for duplicates",
+        "detail": "Skim CONTRIBUTING for how docs fixes are submitted, search open issues and pull requests for the same link, and check whether the project prefers an issue or a direct PR."
+      },
+      {
+        "time": "45–60 min",
+        "title": "Make one small change and explain it",
+        "detail": "Fix just the broken reference, include the old and new destination, and open a tiny PR or issue with a one-line explanation. Do not sweep unrelated links into the same change."
+      }
+    ],
+    "nextRecipeId": "docs-clarify"
+  },
+  {
+    "id": "docs-clarify",
+    "title": "Rewrite one confusing docs paragraph",
+    "category": "docs",
+    "stage": 2,
+    "timeMinutes": 60,
+    "summary": "Turn a paragraph you had to read twice into clear, accurate instructions — using your fresh beginner perspective.",
+    "skills": ["writing"],
+    "interests": ["docs"],
+    "goals": ["learn", "help-projects", "confidence"],
+    "steps": [
+      "Pick a short section that confused you while learning a tool, and note exactly what made it hard.",
+      "Rewrite only that section in plain language, keeping commands, links, and technical meaning intact.",
+      "Check the docs' style guide and open a focused PR explaining who it helps and what changed."
+    ],
+    "goodToKnow": "Your beginner perspective is the value here. Do not rewrite the whole docs site; one clearer passage is easier to review and more likely to merge.",
+    "searchQuery": "is:issue is:open label:documentation (confusing OR unclear OR rewrite OR clarify) no:assignee",
+    "linkLabel": "Find docs clarity issues",
+    "termIds": ["documentation", "contributing-guide", "pull-request", "scope"],
+    "firstHourPlan": [
+      {
+        "time": "0–10 min",
+        "title": "Choose one confusing passage",
+        "detail": "Pick something you recently used and got stuck on, or find an issue asking for clearer wording. Save the exact heading and URL."
+      },
+      {
+        "time": "10–25 min",
+        "title": "Write down what you expected to understand",
+        "detail": "In your own words, note the question you had while reading. This becomes your review test for the rewrite."
+      },
+      {
+        "time": "25–45 min",
+        "title": "Draft a minimal rewrite",
+        "detail": "Rewrite only the confusing sentences. Keep commands, labels, and technical terms accurate, and read the result aloud once to check the flow."
+      },
+      {
+        "time": "45–60 min",
+        "title": "Check style and propose it",
+        "detail": "Follow nearby headings and formatting, then open a focused PR or issue quoting the before and after and why it helps. Mention anything you could not verify."
+      }
+    ],
+    "nextRecipeId": "usage-example"
+  },
+  {
+    "id": "usage-example",
+    "title": "Write a missing usage example",
+    "category": "docs",
+    "stage": 2,
+    "timeMinutes": 120,
+    "summary": "Show the next person how to use a function, command, or feature by adding one clear, tested example.",
+    "skills": ["writing", "code"],
+    "interests": ["docs", "code"],
+    "goals": ["learn", "help-projects", "confidence"],
+    "steps": [
+      "Find a small project where one public feature has no example or a confusing one. Read its docs style first.",
+      "Write the shortest example that works. Run it, and note the version or setup you used.",
+      "Open an issue or PR explaining where the example belongs and what it adds."
+    ],
+    "goodToKnow": "A short tested example is better than a long one copied from elsewhere. Credit your sources.",
+    "searchQuery": "is:issue is:open label:\"good first issue\" (example OR documentation OR docs) no:assignee",
+    "linkLabel": "Find documentation tasks",
+    "termIds": ["documentation", "pull-request", "scope", "contributing-guide"],
+    "firstHourPlan": [
+      {
+        "time": "0–10 min",
+        "title": "Pick one feature and audience",
+        "detail": "Choose a small project or feature you have actually used. Read its docs style and find one public function, command, or feature whose example is missing or confusing."
+      },
+      {
+        "time": "10–25 min",
+        "title": "Set up just enough to run it",
+        "detail": "Follow the README or CONTRIBUTING setup, or use a starter example. If setup blocks you, stop and note that as a docs finding."
+      },
+      {
+        "time": "25–45 min",
+        "title": "Write and run the shortest example",
+        "detail": "Draft the smallest example that shows real input and output. Run it, and copy the actual output rather than guessing."
+      },
+      {
+        "time": "45–60 min",
+        "title": "Shape the contribution",
+        "detail": "Place the example where similar examples live, label placeholders clearly, and open an issue or draft PR that explains what it adds and what you tested."
+      }
+    ],
+    "nextRecipeId": "add-test"
+  },
+  {
+    "id": "triage-bug",
+    "title": "Reproduce and triage a fresh bug report",
+    "category": "triage",
+    "stage": 1,
+    "timeMinutes": 30,
+    "summary": "Turn a thin bug report into something maintainers can act on — without writing a line of code.",
+    "skills": ["testing", "organising"],
+    "interests": ["triage", "testing"],
+    "goals": ["quick-win", "learn", "help-projects"],
+    "steps": [
+      "Find a recent issue that needs reproduction or more details.",
+      "Follow its steps, note your environment and result, and search for obvious duplicates first.",
+      "Leave one short comment: what you tried, what happened, and what is still unclear."
+    ],
+    "goodToKnow": "If you cannot reproduce it, say so clearly. That is useful information too.",
+    "searchQuery": "is:issue is:open label:\"needs reproduction\" no:assignee",
+    "linkLabel": "Find issues needing reproduction",
+    "termIds": ["triage", "reproduce", "issue", "maintainer"],
+    "firstHourPlan": [
+      {
+        "time": "0–10 min",
+        "title": "Choose a recent, specific report",
+        "detail": "Pick an open issue asking for reproduction or details, ideally from the last week. Read it once and check nobody has already posted a clear reproduction."
+      },
+      {
+        "time": "10–25 min",
+        "title": "Try the steps exactly",
+        "detail": "Use a clean branch or fresh install if practical. Copy the exact commands, version, operating system, and what happened — including if nothing happened."
+      },
+      {
+        "time": "25–45 min",
+        "title": "Search for duplicates and missing details",
+        "detail": "Search the tracker for the same error message or screen. Note what environment details the reporter left out and what you can add."
+      },
+      {
+        "time": "45–60 min",
+        "title": "Post one concise, useful comment",
+        "detail": "Share: 'I tried X on Y, saw Z, expected W.' If you could not reproduce, say so and list what you tried. Ask one focused question if needed."
+      }
+    ],
+    "nextRecipeId": "stale-issue-check"
+  },
+  {
+    "id": "stale-issue-check",
+    "title": "Check whether an older bug still happens",
+    "category": "triage",
+    "stage": 2,
+    "timeMinutes": 60,
+    "summary": "Re-test an issue that has gone quiet, then leave a short update that helps maintainers decide what to do next.",
+    "skills": ["testing", "organising"],
+    "interests": ["triage"],
+    "goals": ["help-projects", "learn", "confidence"],
+    "steps": [
+      "Find an older open bug with clear steps that is asking for information or has not been confirmed recently.",
+      "Test it on the latest release or main branch, and compare your result with the original report.",
+      "Leave one update: what version you tried, what happened now, and whether it can be closed or still needs a fix."
+    ],
+    "goodToKnow": "Replying 'still happens' is useful only with evidence. Include the version and environment, and never ask maintainers to close an issue — just give them the facts.",
+    "searchQuery": "is:issue is:open label:\"needs info\" no:assignee",
+    "linkLabel": "Find issues waiting on verification",
+    "termIds": ["triage", "reproduce", "issue", "maintainer"],
+    "firstHourPlan": [
+      {
+        "time": "0–10 min",
+        "title": "Pick a quiet issue",
+        "detail": "Look for an unassigned bug with testable steps, marked needs info or reproduction, or without recent activity. Note the last release and when it was reported."
+      },
+      {
+        "time": "10–25 min",
+        "title": "Set up the latest version",
+        "detail": "Use a clean environment, the latest release, or the project's main branch. Record the exact version or commit you are testing."
+      },
+      {
+        "time": "25–45 min",
+        "title": "Re-test and gather evidence",
+        "detail": "Follow the original steps and any later comments. Capture the result, console output or screenshot, and anything that changed since the report."
+      },
+      {
+        "time": "45–60 min",
+        "title": "Leave one factual update",
+        "detail": "Post your version, what happened, and whether it matches the report. If it is fixed, say so with evidence and suggest the maintainers confirm and close it."
+      }
+    ],
+    "nextRecipeId": "test-setup"
+  },
+  {
+    "id": "translate-strings",
+    "title": "Translate a handful of interface strings",
+    "category": "translation",
+    "stage": 1,
+    "timeMinutes": 30,
+    "requiresNonEnglish": true,
+    "summary": "Help a project speak your language by translating a small, well-defined batch of strings or docs.",
+    "skills": ["languages", "writing"],
+    "interests": ["translation"],
+    "goals": ["quick-win", "help-projects", "confidence"],
+    "steps": [
+      "Look for a translation guide or an open issue asking for a language you know.",
+      "Translate a small batch only — keep placeholders, product names, and tone intact.",
+      "Ask a fluent speaker or maintainer to review, noting any terms you were unsure about."
+    ],
+    "goodToKnow": "Machine translation is a draft, not a finished contribution. Review every string yourself.",
+    "searchQuery": "is:issue is:open label:translation no:assignee",
+    "linkLabel": "Find translation issues",
+    "termIds": ["locale", "placeholder", "pull-request", "contributing-guide"],
+    "firstHourPlan": [
+      {
+        "time": "0–10 min",
+        "title": "Pick a language and a small set",
+        "detail": "Choose a language you can write comfortably. Find a project's translation guide or an issue asking for a small batch of strings — avoid starting with the entire glossary."
+      },
+      {
+        "time": "10–25 min",
+        "title": "Translate in context",
+        "detail": "Open the app or screenshots for each string so you know where it appears. Keep placeholders like {name} or %s, product names, and tone intact."
+      },
+      {
+        "time": "25–45 min",
+        "title": "Review your draft",
+        "detail": "Read the translated strings once without the original to check they sound natural. Note any terms where you were unsure or had to guess the context."
+      },
+      {
+        "time": "45–60 min",
+        "title": "Submit and invite review",
+        "detail": "Open a focused PR or comment with your batch, mention the locale, and list the uncertain strings. Ask a fluent speaker or maintainer to review them."
+      }
+    ],
+    "nextRecipeId": "translate-docs"
+  },
+  {
+    "id": "translate-docs",
+    "title": "Translate a short guide or README section",
+    "category": "translation",
+    "stage": 2,
+    "timeMinutes": 120,
+    "requiresNonEnglish": true,
+    "summary": "Make a project's first steps readable in your language by translating one focused page and keeping its links and code intact.",
+    "skills": ["languages", "writing"],
+    "interests": ["translation", "docs"],
+    "goals": ["help-projects", "learn", "confidence"],
+    "steps": [
+      "Find a docs page or translation issue for a language you know, and check whether the project has a glossary or style rules.",
+      "Translate one complete section, keeping commands, code blocks, links, and heading structure exactly as they are.",
+      "Open a focused PR or draft with the section scope, your language, and any terms you want a native reviewer to check."
+    ],
+    "goodToKnow": "A complete, accurate page is more useful than unfinished fragments. Do not translate code, command names, or URLs unless the project's guide explicitly says to.",
+    "searchQuery": "is:issue is:open label:translation (docs OR documentation OR README OR guide) no:assignee",
+    "linkLabel": "Find documentation translation issues",
+    "termIds": ["locale", "documentation", "scope", "contributing-guide"],
+    "firstHourPlan": [
+      {
+        "time": "0–10 min",
+        "title": "Pick one page and confirm scope",
+        "detail": "Find an unclaimed page or translation issue for your language. Check if an existing translation is partial and read the project's i18n or docs style guide."
+      },
+      {
+        "time": "10–25 min",
+        "title": "Map the structure and terms",
+        "detail": "List headings, links, code blocks, and recurring terms. Decide a consistent translation for key terms and note anything you should leave in English."
+      },
+      {
+        "time": "25–45 min",
+        "title": "Translate the first half carefully",
+        "detail": "Keep Markdown structure and links exact. Read sentences aloud in your language so the guide sounds natural rather than word-for-word."
+      },
+      {
+        "time": "45–60 min",
+        "title": "Finish, compare, and ask for review",
+        "detail": "Check heading anchors, commands, and code fences against the original. Open a draft PR or issue for the page with your language and the terms you want checked."
+      }
+    ],
+    "nextRecipeId": null
+  },
+  {
+    "id": "a11y-audit",
+    "title": "Report one specific accessibility barrier",
+    "category": "design",
+    "stage": 1,
+    "timeMinutes": 30,
+    "summary": "Use an app or docs site with a keyboard and turn one real blocker into a clear, actionable report.",
+    "skills": ["design", "organising"],
+    "interests": ["design"],
+    "goals": ["quick-win", "help-projects", "learn"],
+    "steps": [
+      "Choose a project you use and try one short flow with only a keyboard or at 200% zoom.",
+      "Write down the exact screen, what you pressed, what happened, and what you expected.",
+      "Check existing issues first, then open one focused report with those steps."
+    ],
+    "goodToKnow": "A specific, respectful report beats a long checklist. If it is already reported, add a useful detail instead.",
+    "searchQuery": "is:issue is:open (accessibility OR a11y) no:assignee",
+    "linkLabel": "Browse accessibility issues",
+    "termIds": ["accessibility-a11y", "focus-ring", "issue", "contributing-guide"],
+    "firstHourPlan": [
+      {
+        "time": "0–10 min",
+        "title": "Try one short flow differently",
+        "detail": "Pick one task in a project you use and try it with only the keyboard, or at 200% zoom, or with a screen reader if you have one. Choose one flow, not the whole site."
+      },
+      {
+        "time": "10–25 min",
+        "title": "Capture the exact blocker",
+        "detail": "Write the screen, the keys you pressed, what happened, and what you expected. Note browser, OS, and any tool like a screen reader or zoom level."
+      },
+      {
+        "time": "25–45 min",
+        "title": "Check it is reproducible and new",
+        "detail": "Try it once more and search existing accessibility issues for the same control or screen. If it is already reported, note the extra detail you can add instead."
+      },
+      {
+        "time": "45–60 min",
+        "title": "Open one clear report",
+        "detail": "Give the report a specific title and steps. Keep it respectful and factual; do not blame maintainers or stretch it into a full audit."
+      }
+    ],
+    "nextRecipeId": "a11y-css-fix"
+  },
+  {
+    "id": "a11y-css-fix",
+    "title": "Polish a small accessibility or CSS issue",
+    "category": "design",
+    "stage": 3,
+    "timeMinutes": 120,
+    "summary": "Make one screen easier to use with a small, reviewable change — a focus ring, contrast fix, or layout repair.",
+    "skills": ["design", "code"],
+    "interests": ["design", "code"],
+    "goals": ["confidence", "help-projects", "learn"],
+    "steps": [
+      "Pick one unclaimed issue labelled good first issue, accessibility, or CSS in a repo with a CONTRIBUTING guide.",
+      "Reproduce the problem, then make the smallest change that fixes it without reformatting unrelated files.",
+      "If the change is visual, include before/after screenshots and run any checks the project lists."
+    ],
+    "goodToKnow": "Match the project's existing style. If the fix keeps growing beyond the issue, ask whether to split it.",
+    "searchQuery": "is:issue is:open label:\"good first issue\" (css OR accessibility OR design) no:assignee",
+    "linkLabel": "Find small design or CSS issues",
+    "termIds": ["accessibility-a11y", "focus-ring", "contrast", "pull-request"],
+    "firstHourPlan": [
+      {
+        "time": "0–10 min",
+        "title": "Pick one visual issue and reproduce it",
+        "detail": "Find an unclaimed accessibility or CSS issue in a repo with a CONTRIBUTING guide. Open the page, note browser and viewport, and capture a before screenshot."
+      },
+      {
+        "time": "10–25 min",
+        "title": "Find the smallest likely cause",
+        "detail": "Use browser DevTools to inspect the element and styles. Check the repo's tokens or components so the fix follows existing patterns rather than adding one-off CSS."
+      },
+      {
+        "time": "25–45 min",
+        "title": "Make a focused fix",
+        "detail": "Change only what the issue needs, such as a focus outline, contrast, spacing, or a missing label. Avoid reformatting the file or redesigning unrelated parts."
+      },
+      {
+        "time": "45–60 min",
+        "title": "Verify and open the PR",
+        "detail": "Test with a keyboard, zoom, or both, and run any listed checks. Include before and after screenshots, the command you ran, and a short note on what you did not change."
+      }
+    ],
+    "nextRecipeId": "small-bug-fix"
+  },
+  {
+    "id": "test-setup",
+    "title": "Test a setup guide on Windows",
+    "category": "testing",
+    "stage": 2,
+    "timeMinutes": 120,
+    "summary": "Follow a project's install steps exactly as written and report the first place a Windows user gets stuck.",
+    "skills": ["testing", "writing"],
+    "interests": ["testing", "triage"],
+    "goals": ["learn", "help-projects", "confidence"],
+    "steps": [
+      "Choose a small project with a README or CONTRIBUTING setup section and start from a clean folder.",
+      "Follow the steps exactly. When something breaks, record your tool versions, the command, and the error.",
+      "Open one focused issue (or a docs PR if you are sure of the fix) with a suggested correction."
+    ],
+    "goodToKnow": "This is a real contribution even if you never edit source code. Do not change the project just to make your own run.",
+    "searchQuery": "is:issue is:open label:\"good first issue\" (setup OR install OR windows) no:assignee",
+    "linkLabel": "Find setup-related issues",
+    "termIds": ["setup-guide", "windows-environment", "reproduce", "issue"],
+    "firstHourPlan": [
+      {
+        "time": "0–10 min",
+        "title": "Choose a project and read the guide once",
+        "detail": "Pick a small project you might use, with a README or CONTRIBUTING setup section and a clear issue tracker. Skim the steps before running anything."
+      },
+      {
+        "time": "10–25 min",
+        "title": "Start clean and record your setup",
+        "detail": "Use a fresh folder or virtual environment. Write down your OS, shell, runtime and package-manager versions, and each command exactly as written."
+      },
+      {
+        "time": "25–45 min",
+        "title": "Follow steps literally",
+        "detail": "Run the commands as written, even if you think you know a shortcut. At the first failure, save the full error, the step number, and what you expected."
+      },
+      {
+        "time": "45–60 min",
+        "title": "Write one useful report or docs fix",
+        "detail": "Open an issue with versions, step number, command, error, and a suggested correction. If you are sure of the fix and the project accepts docs PRs, offer a small PR instead."
+      }
+    ],
+    "nextRecipeId": "add-test"
+  },
+  {
+    "id": "add-test",
+    "title": "Add a test for a reported bug",
+    "category": "testing",
+    "stage": 3,
+    "timeMinutes": 240,
+    "summary": "Turn a bug report into a small failing test that proves the problem — or confirms it is already fixed.",
+    "skills": ["testing", "code"],
+    "interests": ["testing", "code"],
+    "goals": ["learn", "confidence", "help-projects"],
+    "steps": [
+      "Pick an open bug with clear steps and a guide explaining how to run tests. Check nobody is already on it.",
+      "Run the relevant test suite and add one focused test that reproduces the bug, using nearby tests as a style guide.",
+      "If it fails as expected, open a draft PR or issue with the test; if it passes, share that finding."
+    ],
+    "goodToKnow": "Check first that maintainers want a test for this bug — some prefer to fix certain bugs directly.",
+    "searchQuery": "is:issue is:open label:bug label:\"good first issue\" (test OR tests OR coverage) no:assignee",
+    "linkLabel": "Find bugs to turn into tests",
+    "termIds": ["test-suite", "regression-test", "reproduce", "scope", "contributing-guide"],
+    "firstHourPlan": [
+      {
+        "time": "0–10 min",
+        "title": "Pick a bug where a test makes sense",
+        "detail": "Choose an unclaimed bug with clear steps and a test guide. Check comments or CONTRIBUTING to confirm maintainers want a regression test."
+      },
+      {
+        "time": "10–25 min",
+        "title": "Run the existing suite",
+        "detail": "Follow the project's exact test command and get one relevant test file passing first. Note how long it takes and which tools or versions it expects."
+      },
+      {
+        "time": "25–45 min",
+        "title": "Write the smallest failing test",
+        "detail": "Copy the setup style of a nearby test, make one assertion that captures the bug, and run it before any fix. Confirm it fails for the right reason."
+      },
+      {
+        "time": "45–60 min",
+        "title": "Decide how to share it",
+        "detail": "If it fails as expected, open a draft PR or issue with the test, the failure output, and the bug link. If it already passes, report that finding with your environment details."
+      }
+    ],
+    "nextRecipeId": "small-bug-fix"
+  },
+  {
+    "id": "small-bug-fix",
+    "title": "Fix one small, well-scoped bug",
+    "category": "code",
+    "stage": 3,
+    "timeMinutes": 240,
+    "summary": "Move from reading code to changing it: reproduce a labelled bug, make the smallest fix, and prove it with checks.",
+    "skills": ["code", "testing"],
+    "interests": ["code", "testing"],
+    "goals": ["confidence", "help-projects", "learn"],
+    "steps": [
+      "Pick an unclaimed good-first-issue bug with clear steps; check CONTRIBUTING and confirm nobody has a linked PR.",
+      "Run the failing case locally, find the smallest likely cause, and change only the code needed to fix it.",
+      "Run the project's tests and add or update a focused test if the project expects one; open a draft PR with before/after evidence."
+    ],
+    "goodToKnow": "If you cannot explain why the fix works, pause and ask a focused question on the issue. A small, understood change is better than a large guess — and never mix refactoring into a first bug fix.",
+    "searchQuery": "is:issue is:open label:bug label:\"good first issue\" (fix OR crash OR error OR broken) no:assignee",
+    "linkLabel": "Browse good-first-issue bugs",
+    "termIds": ["fork", "reproduce", "test-suite", "scope", "pull-request"],
+    "firstHourPlan": [
+      {
+        "time": "0–10 min",
+        "title": "Choose a scoped bug and claim it politely",
+        "detail": "Pick an unassigned bug with clear steps and no linked PR. Read CONTRIBUTING, skim recent comments, and leave a short note saying how you plan to approach it."
+      },
+      {
+        "time": "10–25 min",
+        "title": "Reproduce it locally and run tests",
+        "detail": "Set up the repo, run the exact failing case, and run the closest existing test. Save the error or failing assertion as your before-evidence."
+      },
+      {
+        "time": "25–45 min",
+        "title": "Find the cause and make one change",
+        "detail": "Trace from the failing input to the responsible function. Make the smallest change that addresses the cause, following nearby style; avoid drive-by refactors."
+      },
+      {
+        "time": "45–60 min",
+        "title": "Verify and open a draft PR",
+        "detail": "Run the relevant tests and add or update a focused test if expected. Open a draft PR with before and after output, why the change works, and what you could not verify."
+      }
+    ],
+    "nextRecipeId": null
+  }
+]
