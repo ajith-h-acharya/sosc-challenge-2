@@ -113,6 +113,8 @@ The repository includes [`vercel.json`](vercel.json) and [`api/plan.js`](api/pla
    - `AI_API_URL` — optional; defaults to `https://api.openai.com/v1/chat/completions`. Must be `https://` (or `http://localhost` for local testing).
    - `AI_MODEL` — optional; defaults to `gpt-4o-mini`.
 3. Redeploy after changing environment variables.
+4. Open that Vercel deployment, complete the quiz and open a first-hour plan. Leave the browser key field empty so the request goes through the server. Select **Personalise with AI**.
+5. Look for **Personalised by AI** above the updated plan. Check that the three matches are unchanged, then select **Back to built-in plan** to restore the original steps. An error with the built-in plan still visible means the fallback worked, but the AI request did not.
 
 Server-side protections in `api/plan.js`: POST only (`405` otherwise), request body required to be a JSON object under 10,000 characters (`400` / `413`), `recipeId` must be a known recipe, answers are normalised and unknown values discarded, the provider URL is validated, timeouts return `504`, provider/auth errors return generic `502` messages without leaking the key, and an in-memory best-effort rate limit allows 10 requests per 10 minutes per IP per warm function instance.
 
@@ -181,14 +183,27 @@ sosc-challenge-2/
 
 ## Run locally
 
-Requires **Node.js 22.12 or newer** (the code uses JSON import attributes and Vite 8).
+Install Git and Node.js 22.12 or newer with npm. Open a terminal in the folder where you want to keep the project. The quiz and built-in plans work without an API key.
 
 ```bash
-npm install
-npm run dev        # start the Vite dev server (prints the local URL)
+git clone https://github.com/ajith-h-acharya/sosc-challenge-2.git
+cd sosc-challenge-2
+npm ci
+npm run dev
 ```
 
-Production build and local preview:
+Open the **Local** URL printed by Vite in your browser. Leave the terminal running while you use the app.
+
+### Try your first contribution plan
+
+1. Answer the seven questions. For a first run, try writing, no previous contributions and a two-hour time budget. Leave programming languages blank to search across languages.
+2. Select **Find my three paths**. Compare the reasons and time estimates on the three cards.
+3. Save one path, open its first-hour plan and tick the first step. Reload the page in the same browser and reopen the saved plan to check that your progress is still there.
+4. Follow the GitHub search link. Check the issue's latest comments and the project's contribution guide before starting work.
+
+Press **Ctrl+C** in the terminal to stop the server.
+
+### Preview the production build
 
 ```bash
 npm run build      # outputs dist/
