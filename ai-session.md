@@ -1264,3 +1264,27 @@ continue
 give me the session link
 
 > Attempt failed: aborted
+
+
+---
+
+## Addendum - outcome after the rate-limit failures (reconstructed 30 December 2026)
+
+> Reconstructed from the repository history and the follow-up verification session. It records what happened after the transcript above stopped at the aborted attempt.
+
+### Programming-language request - final outcome
+
+The edits from the interrupted attempt were already in the working tree. The user committed and pushed them:
+
+- `372cbc3` - added the optional programming-language question (Q5, 16 languages) and `language:` filters on every GitHub search link (result cards, plan dialog, copied plans), with new tests and README updates. 48 tests pass; production build succeeds.
+- `ba55ab5` - README: repository cloning and installation steps, step-by-step walkthrough, and AI personalisation verification instructions.
+- `f25ffca` - added the reconstructed session transcript (`ai-session.md`).
+
+The GitHub Pages workflow completed successfully for each push and the live site serves the programming-language feature.
+
+### Follow-up verification (30 December 2026)
+
+- Test suite: 48/48 pass (matcher 18, plan 10, ai 13, api 7). Production build succeeds.
+- Live site: the programming-language question appears; selecting Python and Rust adds `language:Python language:Rust` to every card link, shows the filter note, persists after reload, and produces no console errors.
+- Mobile check at 320px: no horizontal overflow; the 16 programming-language pills wrap into 8 rows; the results filter and cards fit the viewport.
+- `AI-LOG.md` was still not created. It must be written by the user in their own words.
