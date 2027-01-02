@@ -2,15 +2,32 @@
 
 **Find an open-source contribution that fits the time you actually have.**
 
+[Try the live app](https://ajith-h-acharya.github.io/sosc-challenge-2/) · [Build session](ai-session.md) · [Timestamped messages](session-messages.json) · [Personal AI log](AI-LOG.md)
+
 Two-Hour Contributor is a free, no-login web tool for people who want to contribute to open source but are not sure where to start. Answer seven short questions about your skills, experience, human languages, programming languages, free time, interests, and goal. The tool returns three realistic contribution paths, each with a first-hour plan, a tickable checklist, plain-language glossary terms, and a GitHub issue search filtered to the programming languages you choose.
 
 Version 2.0 is the full version of the idea: a Vite + React app with 12 curated recipes, a skill-building ladder, saved progress in the browser, and an **optional** AI helper that personalises a first-hour plan without ever choosing your matches. The app is fully usable without AI, without an account, and without a build-time API key.
 
-**Live demo:** <https://ajith-h-acharya.github.io/sosc-challenge-2/>
-
 Built for **SOSC Challenge 2**.
 
 ---
+
+## Try it in a minute
+
+Keep the default answers and select **Find my three paths**. Open the first-hour plan for **Write a missing usage example** and tick off the first step. The built-in plan works without an API key.
+
+![Three paths for two hours, including writing an example, testing a Windows setup guide and fixing a bug](three-paths.png)
+
+<details>
+<summary>See the first-hour checklist</summary>
+
+![A four-step plan for finding, testing and documenting a missing example](first-hour.png)
+
+</details>
+
+## Development record
+
+The [readable build session](ai-session.md) includes failed attempts and corrections. The [filtered OpenCode export](session-messages.json) preserves the original message order and timestamps. The [personal log](AI-LOG.md) describes the decisions behind the changes.
 
 ## The problem
 

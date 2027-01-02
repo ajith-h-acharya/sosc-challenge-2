@@ -4,6 +4,14 @@ Project session “Greeting” • 28–30 December 2026
 
 Reconstructed from the local OpenCode session in chronological order. Includes user messages, assistant replies, interactive answers, model changes and failures. Tool activity is summarised by name and status. Raw tool payloads, private reasoning and internal metadata are excluded. Personal identifiers are marked REMOVED.
 
+### Checking the source
+
+[Timestamped messages](session-messages.json) come directly from the project’s local OpenCode database. The project session and an unrelated greeting-only session shared the title “Greeting”. This export uses the project session.
+
+- 21 user prompts and 57 assistant text entries, in source order. The timestamps are in UTC.
+- The JSON retains the public demo links and masks the local project path. It excludes raw tool data, internal reasoning and account identifiers. Gaps in sequence numbers reflect excluded events.
+- This readable version also records failed attempts and tool summaries. The closing addendum is a later reconstruction, separate from the conversation.
+
 ## User
 
 hello
